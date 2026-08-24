@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ClientOnly } from "@tanstack/react-router";
 import { PlayerCard } from "@/components/PlayerCard";
+import { NostalgiaBar } from "@/components/NostalgiaBar";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,7 +62,10 @@ function Home() {
           <ClientOnly
             fallback={<div className="h-[188px] w-full max-w-xl rounded-2xl glass-card" />}
           >
-            <PlayerCard />
+            <div className="player-stack">
+              <NostalgiaBar />
+              <PlayerCard />
+            </div>
           </ClientOnly>
         </div>
 
